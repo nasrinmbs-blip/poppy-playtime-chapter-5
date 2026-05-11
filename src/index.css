@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-hind: "Hind Siliguri", sans-serif;
+  --font-minecraft: "Press Start 2P", cursive;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Hind+Siliguri:wght@400;600&family=Press+Start+2P&display=swap');
+
+:root {
+  background-color: #000;
+  color: #fff;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.minecraft-logo {
+  image-rendering: pixelated;
+}
+
+.pixel-text {
+  font-family: 'Orbitron', sans-serif;
+}
+
+@keyframes shake {
+  0% { transform: translate(2px, 2px); }
+  25% { transform: translate(-2px, -2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, 2px); }
+  100% { transform: translate(0, 0); }
+}
+
+.shake-animation {
+  animation: shake 0.1s infinite;
+}
