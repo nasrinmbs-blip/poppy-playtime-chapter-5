@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Poppy Playtime Ch 5 - The End</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Hind+Siliguri:wght@600&display=swap');
+        
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { margin: 0; background: #000; color: #fff; font-family: 'Orbitron', sans-serif; overflow: hidden; }
+
+        /* পপি ডায়ালগ */
+        #dialogue-box {
+            position: fixed; top: 10px; width: 94%; left: 3%;
+            background: rgba(0,0,0,0.9); border: 2px solid #004dff;
+            padding: 12px; border-radius: 10px; text-align: center; z-index: 9999;
+        }
+
+        /* কন্ট্রোল রুম (ছবি ২ অনুযায়ী) */
+        #control-room {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; align-items: center; justify-content: center;
+            background: linear-gradient(to bottom, #1a1a1a, #000); z-index: 5000;
+        }
+        .monitor-frame {
+            width: 280px; height: 220px; border: 15px solid #333;
+            background: #000; border-radius: 10px; position: relative;
+            box-shadow: 0 0 30px #004dff;
+        }
+        #mysterious-eye {
+            width: 100%; height: 100%; display: none;
+            filter: drop-shadow(0 0 10px cyan);
+        }
+
+        /* ক্রেডিট স্ক্রিন */
+        #credit-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; display: none; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 10000;
+        }
+        .title-text { font-size: 30px; color: #ff0000; margin-bottom: 20px; text-shadow: 0 0 15px red; }
+    </style>
+</head>
+<body>
+
+<div id="dialogue-box">
+    <span style="color: pink;">POPPY:</span> 
+    <span id="msg" style="font-family: 'Hind Siliguri';">তুমি পেরেছো! আমরা কন্ট্রোল রুমে পৌঁছে গেছি।</span>
+</div>
+
+<div id="control-room">
+    <div class="monitor-frame">
+        <svg id="mysterious-eye" viewBox="0 0 100 100">
+            <path d="M10 50 Q50 10 90 50 Q50 90 10 50" fill="none" stroke="cyan" stroke-width="2"/>
+            <circle cx="50" cy="50" r="15" fill="cyan"/>
+            <circle cx="50" cy="50" r="5" fill="black"/>
+        </svg>
+    </div>
+</div>
+
+<div id="credit-screen">
+    <div class="title-text">CHAPTER 5 COMPLETED</div>
+    <div style="font-family: 'Hind Siliguri'; color: #888;">খেলার জন্য ধন্যবাদ, নাসরিন আক্তার!</div>
+    <button onclick="location.reload()" style="margin-top:40px; padding:15px 30px; background:#222; color:white; border:1px solid #fff;">REPLAY</button>
+</div>
+
+<script>
+    // গেমের শেষ সিকুয়েন্স শুরু করার ফাংশন
+    function startEnding() {
+        document.getElementById('control-room').style.display = 'flex';
+        
+        setTimeout(() => {
+            document.getElementById('msg').innerText = "কিন্তু ওটা কি? মনিটরে কে আমাদের দেখছে?";
+            document.getElementById('mysterious-eye').style.display = 'block';
+        }, 2000);
+
+        setTimeout(() => {
+            document.getElementById('msg').innerText = "চলবে... (Coming Soon)";
+            showCredits();
+        }, 5000);
+    }
+
+    function showCredits() {
+        document.getElementById('credit-screen').style.display = 'flex';
+    }
+
+    // গেম শেষ হওয়ার লজিক ট্রিগার (এটি আপনার আগের কোডের শেষে বসবে)
+    window.onload = () => {
+        // ধরুন চেজ শেষ হয়েছে, এখন এন্ডিং দেখাবে
+        setTimeout(startEnding, 1000);
+    };
+</script>
+
+</body>
+</html>
